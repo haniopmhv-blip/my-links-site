@@ -12,9 +12,9 @@
   ];
 
   const DEFAULT_PROFILE = {
-    name: "مكتبة الروابط والتحميلات",
-    initial: "م",
-    bio: "صفحتي الشخصية لمشاركة الملفات، الأدوات، والروابط المهمة بشكل منظم مع إمكانية التحميل المباشر والنسخ السريع.",
+    name: "روابط طه وهاني",
+    initial: "طه",
+    bio: "موقع طه وهاني لمشاركة الملفات، الأدوات، والروابط المهمة بشكل منظم مع إمكانية التحميل المباشر والنسخ السريع.",
     email: "",
     telegram: "",
     github: "",
@@ -76,7 +76,7 @@
       size: "1 KB",
       version: "v1.0",
       url: "",
-      sampleContent: JSON.stringify({ site: "مكتبة الروابط", links: [{ title: "مثال 1", url: "https://example.com" }] }, null, 2),
+      sampleContent: JSON.stringify({ site: "روابط طه وهاني", links: [{ title: "مثال 1", url: "https://example.com" }] }, null, 2),
       sampleFilename: "links-template.json",
       downloads: 14,
       featured: false,
@@ -188,8 +188,16 @@
       if (!parsed || !Array.isArray(parsed.items) || !parsed.profile) {
         return cloneDefaults();
       }
+      const profile = { ...DEFAULT_PROFILE, ...parsed.profile };
+      if (profile.name === "مكتبة الروابط والتحميلات") {
+        profile.name = DEFAULT_PROFILE.name;
+        if (profile.initial === "م") profile.initial = DEFAULT_PROFILE.initial;
+        if (profile.bio === "صفحتي الشخصية لمشاركة الملفات، الأدوات، والروابط المهمة بشكل منظم مع إمكانية التحميل المباشر والنسخ السريع.") {
+          profile.bio = DEFAULT_PROFILE.bio;
+        }
+      }
       return {
-        profile: { ...DEFAULT_PROFILE, ...parsed.profile },
+        profile,
         items: parsed.items
       };
     } catch {
@@ -713,7 +721,7 @@
     e.preventDefault();
     state.profile = {
       name: els.inputProfileName.value.trim() || DEFAULT_PROFILE.name,
-      initial: els.inputProfileInitial.value.trim() || "م",
+      initial: els.inputProfileInitial.value.trim() || "طه",
       bio: els.inputProfileBio.value.trim(),
       email: els.inputSocialEmail.value.trim(),
       telegram: sanitizeUrl(els.inputSocialTelegram.value),
